@@ -4,14 +4,18 @@ const api = axios.create({
   baseURL: 'https://fakestoreapi.com',
 });
 
-// Fetch ALL products
 export const fetchProducts = async () => {
-  const response = await api.get('/products');
-  return response.data;
+  const { data } = await api.get('/products');
+  if (!Array.isArray(data)) {
+    throw new Error('Expected a list of products');
+  }
+  return data;
 };
 
-// Fetch ONE product (This was likely missing!)
 export const fetchProductById = async (id) => {
-  const response = await api.get(`/products/${id}`);
-  return response.data;
+  const { data } = await api.get(`/products/${id}`);
+  if (data?.id == null) {
+    throw new Error('Product not found');
+  }
+  return data;
 };
